@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050000">
+<title>WRATH HUB • NEON</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --bg:#050000;
+  --line:rgba(255,40,40,.22);
+  --line2:rgba(255,70,70,.45);
+  --text:#fff5f5;
+  --muted:#c49a9a;
+  --red:#ff2a2a;
+  --red2:#c40000;
+  --neon:#ff3b3b;
+  --neon2:#ff6b6b;
+  --gold:#ffd66d;
+  --shadow:0 20px 60px rgba(0,0,0,.65);
+  --glow:0 0 18px rgba(255,40,40,.55),0 0 40px rgba(255,20,20,.3),0 0 70px rgba(255,10,10,.15);
+  --glow-soft:0 0 12px rgba(255,50,50,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -25%,#5a0000 0%,transparent 55%),
+    radial-gradient(circle at 95% 85%,#3a0000 0%,transparent 42%),
+    radial-gradient(circle at 5% 55%,#2a0000 0%,transparent 38%),
+    radial-gradient(circle at 50% 100%,#1a0000 0%,transparent 45%),
+    #050000;
+  color:var(--text);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  overflow-x:hidden;
+}
+button,a{font:inherit;cursor:pointer}
+
+/* floating neon orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;opacity:.32;z-index:-1;animation:orbPulse 8s ease-in-out infinite}
+.orb1{width:420px;height:420px;background:#ff1a1a;top:-200px;right:-120px;animation-delay:0s}
+.orb2{width:360px;height:360px;background:#aa0000;bottom:-180px;left:-100px;animation-delay:2.5s}
+.orb3{width:280px;height:280px;background:#ff3333;top:40%;left:50%;transform:translateX(-50%);opacity:.18;animation-delay:5s}
+@keyframes orbPulse{
+  0%,100%{opacity:.28;transform:scale(1)}
+  50%{opacity:.4;transform:scale(1.08)}
+}
+
+/* scanline overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,0,0,.015) 2px,rgba(255,0,0,.015) 4px);
+  opacity:.6;
+}
+
+.header{width:min(1120px,calc(100% - 34px));margin:0 auto;padding:22px 0 10px;display:flex;align-items:center;justify-content:space-between}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.logo{
+  width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;font-size:26px;
+  background:radial-gradient(circle at 35% 30%,#ff5a5a,#b00000 65%,#600000);
+  box-shadow:0 0 28px rgba(255,30,30,.75),0 0 55px rgba(180,0,0,.4),inset 0 0 14px rgba(255,140,140,.3);
+  border:2px solid rgba(255,90,90,.6);
+  color:#fff;
+  animation:logoGlow 3s ease-in-out infinite;
+}
+@keyframes logoGlow{
+  0%,100%{box-shadow:0 0 28px rgba(255,30,30,.75),0 0 55px rgba(180,0,0,.4),inset 0 0 14px rgba(255,140,140,.3)}
+  50%{box-shadow:0 0 38px rgba(255,50,50,.9),0 0 70px rgba(200,0,0,.55),inset 0 0 18px rgba(255,160,160,.4)}
+}
+.brand-wrap h1{font-size:22px;font-weight:900;letter-spacing:.5px;text-shadow:0 0 16px rgba(255,40,40,.55),0 0 30px rgba(255,20,20,.25)}
+.brand-wrap p{margin-top:3px;color:#d08080;font-size:10px;text-shadow:0 0 8px rgba(255,60,60,.3)}
+.status{
+  display:flex;align-items:center;gap:7px;padding:8px 14px;
+  border:1px solid rgba(255,60,60,.4);background:rgba(30,0,0,.75);
+  border-radius:999px;color:#e8b0b0;font-size:9px;
+  box-shadow:0 0 16px rgba(255,40,40,.25),inset 0 0 12px rgba(255,30,30,.08);
+}
+.status i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b,0 0 20px #ff1a1a;animation:pulseDot 1.6s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.85)}}
+
+.main{width:min(860px,calc(100% - 28px));margin:0 auto;padding:20px 0 160px}
+.page{display:none}
+.page.active{display:block;animation:pageIn .32s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.hero{text-align:center;padding:18px 8px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;
+  border:1px solid rgba(255,80,80,.5);border-radius:999px;
+  background:rgba(60,0,0,.55);color:#ff6b6b;font-size:10px;
+  box-shadow:0 0 20px rgba(255,40,40,.3),inset 0 0 10px rgba(255,40,40,.08);
+  text-shadow:0 0 10px rgba(255,60,60,.4);
+}
+.hero h2{font-size:34px;line-height:1.35;margin:14px 0 10px;font-weight:900;text-shadow:0 0 24px rgba(255,40,40,.35),0 0 50px rgba(255,20,20,.15)}
+.hero h2 span{color:#ff4d4d;text-shadow:0 0 18px rgba(255,50,50,.6),0 0 35px rgba(255,30,30,.3)}
+.hero>p{color:var(--muted);font-size:11px;line-height:2;max-width:580px;margin:0 auto}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:20px auto 0}
+.stats>div{
+  padding:14px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(160deg,rgba(55,0,0,.75),rgba(12,0,0,.9));
+  text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 18px rgba(255,30,30,.1);
+  transition:border-color .2s,box-shadow .2s;
+}
+.stats>div:hover{border-color:rgba(255,80,80,.5);box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 28px rgba(255,40,40,.25)}
+.stats b{display:block;font-size:15px;color:#ff6b6b;text-shadow:0 0 12px rgba(255,40,40,.5)}
+.stats small{display:block;margin-top:5px;color:var(--muted);font-size:8px}
+
+/* ========== NEW BUTTON SYSTEM ========== */
+.btn,.buy,.main-btn,.contact-btn,.act-btn,.neon-btn,.guide-btn{
+  position:relative;border:0;color:#fff;font-weight:800;
+  background:linear-gradient(135deg,#ff3b3b 0%,#d10000 45%,#8a0000 100%);
+  border-radius:14px;padding:12px 18px;font-size:11px;
+  box-shadow:
+    0 0 0 1px rgba(255,100,100,.35),
+    0 6px 24px rgba(255,20,20,.4),
+    0 0 22px rgba(255,40,40,.28),
+    inset 0 1px 0 rgba(255,200,200,.3);
+  transition:transform .18s,filter .18s,box-shadow .18s;
+  overflow:hidden;
+  letter-spacing:.3px;
+}
+.btn::before,.buy::before,.main-btn::before,.neon-btn::before,.guide-btn::before,.act-btn::before{
+  content:'';position:absolute;inset:-2px;border-radius:16px;padding:2px;
+  background:linear-gradient(135deg,rgba(255,120,120,.7),transparent 40%,transparent 60%,rgba(255,60,60,.5));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.7;pointer-events:none;transition:opacity .2s;
+}
+.btn::after,.buy::after,.main-btn::after,.neon-btn::after,.guide-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.18) 48%,transparent 72%);
+  transform:translateX(-120%);transition:transform .45s ease;
+}
+.btn:hover::after,.buy:hover::after,.main-btn:hover::after,.neon-btn:hover::after{transform:translateX(120%)}
+.btn:active,.buy:active,.main-btn:active,.nav-item:active,.qbtn:active,.neon-btn:active,.guide-btn:active,.act-btn:active{
+  transform:scale(.96);filter:brightness(1.18);
+  box-shadow:0 0 0 1px rgba(255,140,140,.5),0 4px 18px rgba(255,30,30,.55),0 0 36px rgba(255,40,40,.4),inset 0 1px 0 rgba(255,200,200,.35);
+}
+.btn{white-space:nowrap}
+
+.card{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+  padding:18px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(145deg,rgba(50,0,0,.88),rgba(10,0,0,.95));
+  box-shadow:var(--shadow),0 0 28px rgba(255,20,20,.12);margin-top:14px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.card:hover{border-color:rgba(255,80,80,.4);box-shadow:var(--shadow),0 0 36px rgba(255,30,30,.2)}
+.icon{
+  width:52px;height:52px;display:grid;place-items:center;border-radius:16px;
+  background:rgba(255,40,40,.14);border:1px solid rgba(255,80,80,.4);
+  font-size:22px;box-shadow:0 0 18px rgba(255,40,40,.25),inset 0 0 10px rgba(255,60,60,.1);
+}
+.card h3{font-size:15px;margin:3px 0;text-shadow:0 0 10px rgba(255,40,40,.25)}
+.card p{color:var(--muted);font-size:9px;line-height:1.9}
+
+.info-card{
+  display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:rgba(25,0,0,.8);box-shadow:0 0 20px rgba(255,20,20,.08);
+}
+.info-card>div{padding:14px;border-left:1px solid var(--line);text-align:center}
+.info-card>div:last-child{border-left:0}
+.info-card span{display:block;color:var(--muted);font-size:8px}
+.info-card b{display:block;color:#ff6b6b;margin-top:5px;font-size:10px;direction:ltr;text-shadow:0 0 10px rgba(255,40,40,.4)}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.qbtn{
+  border:1px solid var(--line);border-radius:18px;padding:16px 8px;
+  background:linear-gradient(160deg,rgba(55,0,0,.8),rgba(12,0,0,.95));
+  color:var(--text);text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 16px rgba(255,30,30,.08);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+  position:relative;overflow:hidden;
+}
+.qbtn::after{
+  content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,40,40,.18),transparent 70%);
+  opacity:0;transition:opacity .25s;
+}
+.qbtn:active{transform:scale(.97);border-color:rgba(255,90,90,.55);box-shadow:0 0 28px rgba(255,40,40,.3)}
+.qbtn:active::after{opacity:1}
+.qbtn span{display:block;font-size:26px;margin-bottom:6px;filter:drop-shadow(0 0 8px rgba(255,50,50,.5))}
+.qbtn strong{display:block;font-size:12px;text-shadow:0 0 8px rgba(255,40,40,.3)}
+.qbtn small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+
+.main-btn{width:100%;margin-top:12px;padding:15px;border-radius:16px;font-size:13px}
+
+.info-banner{
+  display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:16px;
+  border:1px solid var(--line);border-radius:18px;
+  background:rgba(35,0,0,.6);box-shadow:0 0 18px rgba(255,20,20,.08);
+}
+.info-banner>span{font-size:24px;filter:drop-shadow(0 0 8px rgba(255,50,50,.45))}
+.info-banner strong{font-size:12px;color:#ff7a7a;text-shadow:0 0 10px rgba(255,40,40,.35)}
+.info-banner p{margin-top:4px;color:var(--muted);font-size:9px;line-height:1.9}
+
+.page-title{text-align:center;margin-bottom:18px}
+.page-title .ti{font-size:38px;margin-bottom:4px;filter:drop-shadow(0 0 14px rgba(255,40,40,.55))}
+.page-title h2{font-size:24px;font-weight:900;margin:6px 0;text-shadow:0 0 18px rgba(255,40,40,.4)}
+.page-title p{color:var(--muted);font-size:9px;line-height:1.9}
+
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.price-card{
+  padding:18px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(160deg,rgba(45,0,0,.9),rgba(8,0,0,.97));
+  position:relative;box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 18px rgba(255,20,20,.1);
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.price-card:hover{border-color:rgba(255,80,80,.45);box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 32px rgba(255,40,40,.22);transform:translateY(-2px)}
+.price-card.featured{
+  border-color:rgba(255,80,80,.6);
+  box-shadow:0 0 32px rgba(255,40,40,.28),0 10px 32px rgba(0,0,0,.45);
+}
+.price-card label{
+  position:absolute;top:10px;left:10px;
+  background:linear-gradient(135deg,#ff7a7a,#ff2a2a);color:#1a0000;
+  font-size:8px;font-weight:900;padding:4px 10px;border-radius:999px;
+  box-shadow:0 0 14px rgba(255,40,40,.5);
+}
+.price-card h3{margin:12px 0 4px;font-size:17px;text-shadow:0 0 10px rgba(255,40,40,.3)}
+.price-card>p{color:var(--muted);font-size:9px}
+.price{margin:14px 0;display:flex;align-items:baseline;gap:5px}
+.price b{font-size:22px;direction:ltr;color:#ff6b6b;text-shadow:0 0 14px rgba(255,40,40,.45)}
+.price span{font-size:9px;color:var(--muted)}
+.buy{width:100%;padding:12px;font-size:11px}
+.lifetime{
+  border-color:rgba(255,214,109,.32);
+  background:linear-gradient(160deg,rgba(65,40,0,.45),rgba(12,0,0,.97));
+  margin-top:12px;
+}
+.gold-buy{
+  background:linear-gradient(135deg,#ffd66d,#d89a18 60%,#b07800);
+  color:#1a1000;
+  box-shadow:0 6px 24px rgba(255,180,40,.4),0 0 20px rgba(255,200,60,.25),inset 0 1px 0 rgba(255,240,180,.4);
+}
+.gold-buy::before{background:linear-gradient(135deg,rgba(255,230,150,.8),transparent 40%,transparent 60%,rgba(255,180,40,.5))}
+
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.features>div{
+  padding:16px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(160deg,rgba(45,0,0,.88),rgba(8,0,0,.97));
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  transition:border-color .2s,box-shadow .2s;
+}
+.features>div:hover{border-color:rgba(255,80,80,.4);box-shadow:0 0 22px rgba(255,40,40,.18)}
+.features span{font-size:22px;filter:drop-shadow(0 0 8px rgba(255,50,50,.4))}
+.features h3{font-size:13px;margin:10px 0 4px;text-shadow:0 0 8px rgba(255,40,40,.25)}
+.features p{font-size:9px;color:var(--muted);line-height:1.8}
+
+.pro-note{
+  display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:12px;
+  border:1px solid rgba(255,198,74,.28);border-radius:18px;
+  background:linear-gradient(145deg,rgba(70,45,10,.3),rgba(20,0,0,.8));
+  box-shadow:0 0 20px rgba(255,180,40,.1);
+}
+.pro-note>span{font-size:26px;filter:drop-shadow(0 0 10px rgba(255,200,60,.4))}
+.pro-note strong{color:var(--gold);font-size:12px;text-shadow:0 0 10px rgba(255,200,60,.35)}
+.pro-note p{margin-top:3px;color:var(--muted);font-size:9px}
+
+.fun-card{text-align:center}
+.fun-score{margin:12px 0;color:#c9a0a0;font-size:12px}
+.fun-score b{color:#ffe0e0;text-shadow:0 0 8px rgba(255,80,80,.4)}
+.reaction-box{
+  height:64px;margin:12px 0;border-radius:14px;
+  background:rgba(30,0,0,.75);border:1px solid rgba(255,70,70,.2);
+  display:grid;place-items:center;color:#c9a0a0;
+  box-shadow:inset 0 0 20px rgba(255,20,20,.08);
+  transition:background .2s,box-shadow .2s;
+}
+.number-game{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:44px;margin:12px 0}
+.number-game button{
+  width:42px;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(45,0,0,.9);color:#fff;font-size:14px;
+  box-shadow:0 0 12px rgba(255,30,30,.12);
+  transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.number-game button:active{transform:scale(.92);border-color:rgba(255,90,90,.6);box-shadow:0 0 18px rgba(255,40,40,.35)}
+.luck-result{height:48px;display:grid;place-items:center;font-size:28px;font-weight:bold;color:#ff6b6b;margin:12px 0;text-shadow:0 0 16px rgba(255,40,40,.5)}
+
+.ai-shell{
+  border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(160deg,rgba(40,0,0,.94),rgba(6,0,0,.98));
+  overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.5),0 0 30px rgba(255,20,20,.12);
+}
+.ai-head{
+  display:flex;align-items:center;gap:10px;padding:14px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(60,0,0,.4),transparent);
+}
+.ai-avatar{
+  width:44px;height:44px;display:grid;place-items:center;border-radius:14px;
+  background:radial-gradient(circle at 35% 30%,#ff5a5a,#a00000);
+  font-size:18px;box-shadow:0 0 20px rgba(255,40,40,.55);
+}
+.ai-head strong{font-size:13px;text-shadow:0 0 10px rgba(255,40,40,.3)}
+.ai-head small{display:block;color:var(--muted);font-size:8px;margin-top:2px}
+.ai-messages{height:280px;overflow:auto;padding:14px}
+.ai-msg{display:flex;gap:8px;margin-bottom:10px}
+.ai-msg.user{flex-direction:row-reverse}
+.msg-av{
+  width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;
+  border-radius:10px;background:rgba(255,40,40,.14);border:1px solid var(--line);font-size:13px;
+}
+.ai-msg>div:last-child{
+  max-width:78%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(30,0,0,.85);box-shadow:0 0 12px rgba(255,20,20,.08);
+}
+.ai-msg.user>div:last-child{background:rgba(120,0,0,.4);border-color:rgba(255,70,70,.3)}
+.ai-msg p{font-size:10px;line-height:1.95;color:#ffe8e8}
+
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 12px}
+.faq-grid button{
+  border:1px solid var(--line);border-radius:12px;padding:11px 10px;text-align:right;
+  color:#e8b8b8;background:rgba(40,0,0,.75);font-size:9px;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+  box-shadow:0 0 10px rgba(255,20,20,.06);
+}
+.faq-grid button:active{border-color:rgba(255,90,90,.55);background:rgba(70,0,0,.8);box-shadow:0 0 16px rgba(255,40,40,.2)}
+
+.ai-input{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.ai-input input{
+  flex:1;border:1px solid var(--line);outline:0;border-radius:12px;padding:12px;
+  color:#fff;background:rgba(255,255,255,.04);font-size:11px;
+  box-shadow:inset 0 0 12px rgba(255,20,20,.05);
+}
+.ai-input input:focus{border-color:rgba(255,80,80,.5);box-shadow:0 0 16px rgba(255,40,40,.2),inset 0 0 12px rgba(255,20,20,.08)}
+.ai-input input::placeholder{color:#8a6060}
+.ai-input button{
+  border:0;border-radius:12px;padding:0 18px;color:#fff;
+  background:linear-gradient(135deg,#ff3b3b,#c40000);font-size:11px;font-weight:800;
+  box-shadow:0 0 18px rgba(255,40,40,.35);
+}
+
+.act-card{
+  border:1px solid var(--line);border-radius:22px;padding:28px 20px;text-align:center;
+  background:linear-gradient(160deg,rgba(45,0,0,.92),rgba(6,0,0,.98));
+  box-shadow:0 12px 48px rgba(0,0,0,.45),0 0 28px rgba(255,20,20,.12);
+}
+.act-icon{
+  width:76px;height:76px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff5a5a,#a00000);
+  border:2px solid rgba(255,90,90,.5);font-size:34px;
+  box-shadow:0 0 36px rgba(255,40,40,.6),inset 0 0 16px rgba(255,120,120,.2);
+  animation:logoGlow 3.5s ease-in-out infinite;
+}
+.act-card h3{font-size:18px;margin-bottom:6px;text-shadow:0 0 12px rgba(255,40,40,.3)}
+.act-card>p{color:var(--muted);font-size:9px;line-height:1.9;max-width:480px;margin:0 auto 18px}
+.phone-label{display:block;text-align:right;max-width:400px;margin:0 auto 6px;color:#e0b0b0;font-size:9px}
+.phone-box{
+  max-width:400px;margin:0 auto;display:flex;direction:ltr;align-items:center;
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);overflow:hidden;
+  box-shadow:0 0 16px rgba(255,20,20,.1);
+}
+.phone-box:focus-within{border-color:rgba(255,80,80,.5);box-shadow:0 0 22px rgba(255,40,40,.25)}
+.phone-box span{padding:12px;color:#ff6b6b;font-size:12px;font-weight:800;border-right:1px solid var(--line);text-shadow:0 0 8px rgba(255,40,40,.4)}
+.phone-box input{flex:1;border:0;outline:0;background:transparent;color:#fff;padding:12px;font-size:13px}
+
+/* ========== GUIDE SECTION ========== */
+.guide-list{display:flex;flex-direction:column;gap:10px}
+.guide-item{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(45,0,0,.88),rgba(8,0,0,.96));
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  transition:border-color .2s,box-shadow .2s;
+}
+.guide-item.open{border-color:rgba(255,90,90,.5);box-shadow:0 0 28px rgba(255,40,40,.22)}
+.guide-head{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;
+}
+.guide-head .g-icon{
+  width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;
+  background:rgba(255,40,40,.14);border:1px solid rgba(255,80,80,.35);
+  font-size:18px;box-shadow:0 0 14px rgba(255,40,40,.2);
+}
+.guide-head .g-title{flex:1}
+.guide-head .g-title strong{display:block;font-size:13px;text-shadow:0 0 8px rgba(255,40,40,.25)}
+.guide-head .g-title small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.guide-head .g-arrow{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:rgba(255,40,40,.1);border:1px solid var(--line);font-size:12px;
+  transition:transform .25s,background .2s;color:#ff8a8a;
+}
+.guide-item.open .g-arrow{transform:rotate(180deg);background:rgba(255,40,40,.25)}
+.guide-body{
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;
+  padding:0 16px;
+}
+.guide-item.open .guide-body{max-height:420px;padding:0 16px 16px}
+.guide-body p{color:#e8c0c0;font-size:10px;line-height:2;margin-bottom:8px}
+.guide-body ul{list-style:none;padding:0}
+.guide-body li{
+  position:relative;padding:6px 0 6px 18px;color:var(--muted);font-size:9.5px;line-height:1.85;
+  border-bottom:1px solid rgba(255,40,40,.08);
+}
+.guide-body li:last-child{border-bottom:0}
+.guide-body li::before{
+  content:'▸';position:absolute;right:0;color:#ff5a5a;font-size:10px;
+  text-shadow:0 0 8px rgba(255,40,40,.5);
+}
+.guide-body code{
+  display:inline-block;background:rgba(255,40,40,.12);border:1px solid rgba(255,70,70,.25);
+  border-radius:6px;padding:2px 7px;font-size:9px;color:#ff8a8a;direction:ltr;
+  margin:0 2px;box-shadow:0 0 8px rgba(255,30,30,.15);
+}
+
+.cart-float{
+  position:fixed;z-index:40;top:14px;left:14px;display:flex;align-items:center;gap:6px;
+  border:1px solid rgba(255,60,60,.4);border-radius:14px;padding:9px 13px;color:#fff;
+  background:rgba(20,0,0,.94);backdrop-filter:blur(18px);font-size:11px;
+  box-shadow:0 0 20px rgba(255,40,40,.25),inset 0 0 12px rgba(255,30,30,.08);
+}
+.cart-float b{min-width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#ff2a2a;font-size:9px;box-shadow:0 0 10px rgba(255,40,40,.55)}
+.cart-panel{
+  position:fixed;z-index:50;top:0;left:0;width:min(360px,92vw);height:100vh;padding:20px;
+  transform:translateX(-105%);transition:.3s cubic-bezier(.22,1,.36,1);
+  background:rgba(8,0,0,.98);border-right:1px solid rgba(255,60,60,.3);
+  display:flex;flex-direction:column;box-shadow:10px 0 40px rgba(0,0,0,.5);
+}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cart-head h3{font-size:18px;text-shadow:0 0 12px rgba(255,40,40,.3)}
+.cart-head button{width:32px;height:32px;border:1px solid var(--line);border-radius:10px;color:#fff;background:rgba(255,255,255,.04)}
+.cart-items{flex:1;overflow:auto;padding:14px 0}
+.empty-cart{text-align:center;padding:40px 10px;color:#c9a0a0;font-size:12px;line-height:2}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(40,0,0,.75);
+  box-shadow:0 0 12px rgba(255,20,20,.08);
+}
+.cart-item strong{display:block;font-size:11px}
+.cart-item small{display:block;color:#ff6b6b;margin-top:3px;font-size:9px;text-shadow:0 0 6px rgba(255,40,40,.3)}
+.cart-item button{border:0;color:#ff7d7d;background:transparent;font-size:14px}
+.cart-footer{border-top:1px solid var(--line);padding-top:14px}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:10px}
+.cart-total span{color:var(--muted);font-size:10px}
+.cart-total strong{font-size:14px;color:#ff6b6b;text-shadow:0 0 10px rgba(255,40,40,.4)}
+.contact-btn,.clear-btn{width:100%;margin-top:8px;padding:11px;border-radius:12px;font-size:10px}
+.clear-btn{border:1px solid var(--line);color:var(--muted);background:transparent;box-shadow:none}
+.clear-btn::before,.clear-btn::after{display:none}
+.cart-overlay{position:fixed;z-index:45;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:.25s}
+.cart-overlay.show{opacity:1;pointer-events:auto}
+
+.toast{
+  position:fixed;z-index:80;bottom:100px;left:50%;transform:translate(-50%,20px);
+  opacity:0;pointer-events:none;padding:11px 18px;
+  border:1px solid rgba(255,70,70,.45);border-radius:14px;
+  background:rgba(15,0,0,.97);color:#ffe8e8;font-size:11px;transition:.25s;white-space:nowrap;
+  box-shadow:0 0 28px rgba(255,40,40,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.bottom-nav{
+  position:fixed;z-index:999;bottom:12px;left:50%;transform:translateX(-50%);
+  width:min(540px,calc(100% - 20px));display:grid;grid-template-columns:repeat(6,1fr);
+  padding:6px;border:1px solid rgba(255,60,60,.35);border-radius:20px;
+  background:rgba(10,0,0,.96);backdrop-filter:blur(20px);
+  box-shadow:0 12px 48px rgba(0,0,0,.6),0 0 28px rgba(255,30,30,.15);
+}
+.nav-item{border:0;background:transparent;color:#8a6060;border-radius:14px;padding:8px 2px;transition:color .15s,background .15s,box-shadow .15s}
+.nav-item span{display:block;font-size:16px;filter:drop-shadow(0 0 4px transparent);transition:filter .15s}
+.nav-item small{display:block;font-size:7.5px;margin-top:2px}
+.nav-item.active{
+  color:#fff;background:rgba(255,40,40,.2);
+  box-shadow:0 0 18px rgba(255,40,40,.25),inset 0 0 10px rgba(255,40,40,.08);
+}
+.nav-item.active span{filter:drop-shadow(0 0 8px rgba(255,50,50,.6))}
+
+@media(max-width:700px){
+  .header{width:calc(100% - 20px);padding-top:12px}
+  .brand-wrap h1{font-size:17px}
+  .main{width:calc(100% - 16px)}
+  .hero h2{font-size:26px}
+  .stats{gap:6px}.stats>div{padding:10px 6px}
+  .card{grid-template-columns:auto 1fr}.card .btn{grid-column:1/-1;text-align:center;margin-top:6px}
+  .info-card,.quick-grid,.price-grid,.features,.faq-grid{grid-template-columns:1fr}
+  .info-card>div{border-left:0;border-bottom:1px solid var(--line)}
+  .info-card>div:last-child{border-bottom:0}
+  .cart-float span{display:none}
+  .bottom-nav{width:calc(100% - 12px);padding:5px}
+  .nav-item span{font-size:15px}
+  .nav-item small{font-size:7px}
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<header class="header">
+  <div class="brand-wrap">
+    <div class="logo">⚡</div>
+    <div>
+      <h1>WRATH HUB</h1>
+      <p>پنل رسمی WRATHBOT • NEON</p>
+    </div>
+  </div>
+  <div class="status"><i></i> فعال 24/7</div>
+</header>
+
+<button class="cart-float" id="cartBtn">🛒 <span>سبد خرید</span><b id="cartCount">0</b></button>
+
+<aside id="cartPanel" class="cart-panel">
+  <div class="cart-head">
+    <div><small style="color:#ff6b6b;font-size:8px">WRATH STORE</small><h3>سبد خرید</h3></div>
+    <button id="cartClose">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items">
+    <div class="empty-cart">هنوز پلنی انتخاب نکردی 😎<br><small style="color:var(--muted);font-size:9px">از بخش قیمت اضافه کن</small></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>مجموع</span><strong id="cartTotal">0 تومان</strong></div>
+    <button class="contact-btn" id="copySupport">📩 @WRATH_HaMi</button>
+    <button class="clear-btn" id="clearCart">خالی کردن سبد</button>
+  </div>
+</aside>
+<div id="cartOverlay" class="cart-overlay"></div>
+
+<main class="main">
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="badge">🦁 WRATHBOT NEON</div>
+    <h2>قدرت بیشتر، <span>کنترل بهتر.</span></h2>
+    <p>مرکز رسمی مدیریت، سرگرمی و امکانات ویژه WRATHBOT برای سروش‌پلاس.</p>
+    <div class="stats">
+      <div><b>24/7</b><small>همیشه فعال</small></div>
+      <div><b>⚡</b><small>پاسخ سریع</small></div>
+      <div><b>🛡️</b><small>مدیریت حرفه‌ای</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="icon">📢</div>
+    <div>
+      <h3>کانال رسمی WRATHBOT</h3>
+      <p>اخبار، آپدیت‌ها و اطلاعیه‌ها</p>
+    </div>
+    <a href="https://splus.ir/WRATHBOT" target="_blank" class="btn">ورود به کانال ←</a>
+  </div>
+  <div class="info-card">
+    <div><span>سازنده</span><b>@WRATH_HaMi</b></div>
+    <div><span>پشتیبانی</span><b>@iShowMohi</b></div>
+    <div><span>همکار</span><b>@Parnia_6</b></div>
+  </div>
+  <div class="quick-grid">
+    <button class="qbtn" data-page="pricing"><span>💎</span><strong>قیمت‌ها</strong><small>انتخاب پلن</small></button>
+    <button class="qbtn" data-page="pro"><span>👑</span><strong>WRATH PRO</strong><small>امکانات حرفه‌ای</small></button>
+    <button class="qbtn" data-page="guide"><span>📖</span><strong>راهنما</strong><small>کل قابلیت‌ها</small></button>
+  </div>
+  <button class="main-btn" data-page="activation">🤖 فعال‌سازی ربات ←</button>
+  <div class="info-banner">
+    <span>⚡</span>
+    <div>
+      <strong>چرا 24/7؟</strong>
+      <p>ربات برای فعالیت شبانه‌روزی طراحی شده و محدود به ساعت خاصی نیست.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="page">
+  <div class="page-title">
+    <div class="ti">💎</div>
+    <h2>پلن خودت رو انتخاب کن</h2>
+    <p>قیمت شفاف، اضافه شدن مستقیم به سبد</p>
+  </div>
+  <div class="price-grid">
+    <article class="price-card">
+      <h3>7 Day</h3>
+      <p>فعال‌سازی ۷ روزه</p>
+      <div class="price"><b>20,000</b><span>تومان</span></div>
+      <button class="buy" data-plan="7 Day" data-price="20,000">🛒 افزودن به سبد</button>
+    </article>
+    <article class="price-card">
+      <h3>15 Day</h3>
+      <p>فعال‌سازی ۱۵ روزه</p>
+      <div class="price"><b>45,000</b><span>تومان</span></div>
+      <button class="buy" data-plan="15 Day" data-price="45,000">🛒 افزودن به سبد</button>
+    </article>
+    <article class="price-card featured">
+      <label>⭐ محبوب</label>
+      <h3>1 Month</h3>
+      <p>فعال‌سازی یک ماهه</p>
+      <div class="price"><b>75,000</b><span>تومان</span></div>
+      <button class="buy" data-plan="1 Month" data-price="75,000">🛒 افزودن به سبد</button>
+    </article>
+    <article class="price-card">
+      <h3>3 Month</h3>
+      <p>فعال‌سازی سه ماهه</p>
+      <div class="price"><b>150,000</b><span>تومان</span></div>
+      <button class="buy" data-plan="3 Month" data-price="150,000">🛒 افزودن به سبد</button>
+    </article>
+  </div>
+  <article class="price-card lifetime">
+    <h3>👑 Lifetime</h3>
+    <p>فعال‌سازی دائمی</p>
+    <div class="price"><b>299,000</b><span>تومان</span></div>
+    <button class="buy gold-buy" data-plan="Lifetime" data-price="299,000">🛒 افزودن به سبد</button>
+  </article>
+</section>
+
+<section id="entertainment" class="page">
+  <div class="page-title">
+    <div class="ti">🎮</div>
+    <h2>سرگرمی</h2>
+    <p>بازی کن و رکورد بزن</p>
+  </div>
+  <div class="features">
+    <div class="fun-card">
+      <span>⚡</span>
+      <h3>۱۰ ثانیه کلیک</h3>
+      <p>چند بار می‌تونی کلیک کنی؟</p>
+      <div class="fun-score">کلیک: <b id="clickScore">0</b> | زمان: <b id="clickTime">10.0</b></div>
+      <button class="buy" id="clickBtn">شروع بازی</button>
+    </div>
+    <div class="fun-card">
+      <span>🎯</span>
+      <h3>واکنش سریع</h3>
+      <p>وقتی سبز شد کلیک کن</p>
+      <div id="reactionBox" class="reaction-box">آماده‌ای؟</div>
+      <button class="buy" id="reactionBtn">شروع</button>
+    </div>
+    <div class="fun-card">
+      <span>🧠</span>
+      <h3>عدد متفاوت</h3>
+      <p>عدد فرق‌دار رو پیدا کن</p>
+      <div id="numberGame" class="number-game"></div>
+      <button class="buy" id="numberBtn">بازی جدید</button>
+    </div>
+    <div class="fun-card">
+      <span>🎲</span>
+      <h3>شانس WRATH</h3>
+      <p>عدد ۱ تا ۱۰۰</p>
+      <div id="luckResult" class="luck-result">?</div>
+      <button class="buy" id="luckBtn">امتحان شانس</button>
+    </div>
+  </div>
+</section>
+
+<section id="pro" class="page">
+  <div class="page-title">
+    <div class="ti">👑</div>
+    <h2>WRATH PRO</h2>
+    <p>قدرت کامل مدیریت گروه</p>
+  </div>
+  <div class="pro-note">
+    <span>👑</span>
+    <div>
+      <strong>WRATH PRO</strong>
+      <p>قابلیت‌های حرفه‌ای مدیریتی و امنیتی</p>
+    </div>
+  </div>
+  <div class="features">
+    <div><span>🛡️</span><h3>محافظ ادمین</h3><p>محافظت ویژه مدیران</p></div>
+    <div><span>⚖️</span><h3>دادگاه گروهی</h3><p>سیستم تعاملی گروه</p></div>
+    <div><span>🌙</span><h3>قفل شبانه</h3><p>محدودیت زمانی</p></div>
+    <div><span>📢</span><h3>ضدتبلیغ</h3><p>کنترل پیام‌ها</p></div>
+    <div><span>📣</span><h3>تگ ممبر</h3><p>تگ اعضای گروه</p></div>
+    <div><span>🧹</span><h3>پاکسازی</h3><p>حذف سریع پیام‌ها</p></div>
+    <div><span>🌊</span><h3>Anti Flood</h3><p>ضد پیام پشت‌سرهم</p></div>
+    <div><span>🔇</span><h3>میوت و لاگ</h3><p>مدیریت سکوت و رویداد</p></div>
+    <div><span>⚠️</span><h3>Warn / Mute</h3><p>هشدار خودکار</p></div>
+    <div><span>🚫</span><h3>Auto Ban</h3><p>بن خودکار</p></div>
+    <div><span>🤖</span><h3>هوش مصنوعی</h3><p>پاسخ هوشمند</p></div>
+    <div><span>🎮</span><h3>گیم گروهی</h3><p>بازی داخل گروه</p></div>
+  </div>
+</section>
+
+<!-- ========== NEW GUIDE PAGE ========== -->
+<section id="guide" class="page">
+  <div class="page-title">
+    <div class="ti">📖</div>
+    <h2>راهنمای کامل</h2>
+    <p>روی هر بخش بزن تا جزئیات کاملش رو ببینی</p>
+  </div>
+  <div class="guide-list" id="guideList">
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🗣</div>
+        <div class="g-title"><strong>سخنگو</strong><small>تبدیل متن به صدا</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>قابلیت سخنگو پیام‌های متنی رو به ویس تبدیل می‌کنه و داخل گروه پخش می‌کنه.</p>
+        <ul>
+          <li>ربات باید ادمین باشه و دسترسی ارسال ویس داشته باشه</li>
+          <li>فعال‌سازی: <code>/sokhango on</code> یا <code>سخنگو روشن</code></li>
+          <li>خاموش کردن: <code>/sokhango off</code> یا <code>سخنگو خاموش</code></li>
+          <li>بعد از فعال‌سازی، متن‌ها با صدای طبیعی خونده می‌شن</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🛡️</div>
+        <div class="g-title"><strong>محافظ ادمین</strong><small>امنیت مدیران گروه</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>از مدیران گروه در برابر حذف ادمین، بن یا اقدامات مشکوک محافظت می‌کنه.</p>
+        <ul>
+          <li>جلوگیری از حذف شدن ادمین‌ها توسط کاربران عادی</li>
+          <li>هشدار خودکار در صورت تلاش برای تغییر دسترسی‌ها</li>
+          <li>لاگ تمام اقدامات مشکوک روی ادمین‌ها</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">⚖️</div>
+        <div class="g-title"><strong>دادگاه گروهی</strong><small>سیستم رأی‌گیری تعاملی</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>سیستم دادگاه برای تصمیم‌گیری گروهی با رأی اعضا.</p>
+        <ul>
+          <li>شروع دادگاه روی یک عضو یا موضوع</li>
+          <li>رأی‌گیری زنده توسط اعضای گروه</li>
+          <li>اجرای خودکار نتیجه (بن، میوت، هشدار و ...)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🌙</div>
+        <div class="g-title"><strong>قفل شبانه</strong><small>محدودیت زمانی گروه</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>در ساعات مشخص گروه رو قفل می‌کنه تا فقط ادمین‌ها بتونن پیام بدن.</p>
+        <ul>
+          <li>تنظیم بازه زمانی دلخواه (مثلاً ۱۲ شب تا ۶ صبح)</li>
+          <li>پیام خودکار هنگام شروع و پایان قفل</li>
+          <li>امکان استثنا برای بعضی اعضا</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">📢</div>
+        <div class="g-title"><strong>ضدتبلیغ</strong><small>کنترل لینک و اسپم</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>از ارسال لینک، تبلیغ و محتوای ناخواسته جلوگیری می‌کنه.</p>
+        <ul>
+          <li>حذف خودکار پیام‌های حاوی لینک</li>
+          <li>تشخیص تبلیغات تکراری و اسپم</li>
+          <li>تنظیم سطح سخت‌گیری توسط ادمین</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">📣</div>
+        <div class="g-title"><strong>تگ ممبر</strong><small>منشن گروهی اعضا</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>تگ کردن دسته‌جمعی اعضای گروه برای اطلاع‌رسانی.</p>
+        <ul>
+          <li>تگ همه اعضا یا فقط آنلاین‌ها</li>
+          <li>تقسیم تگ به چند پیام برای جلوگیری از محدودیت</li>
+          <li>امکان اضافه کردن متن دلخواه همراه تگ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🧹</div>
+        <div class="g-title"><strong>پاکسازی</strong><small>حذف سریع پیام‌ها</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>پاک کردن دسته‌جمعی پیام‌های گروه در چند ثانیه.</p>
+        <ul>
+          <li>حذف تعداد مشخص از آخرین پیام‌ها</li>
+          <li>پاکسازی پیام‌های یک کاربر خاص</li>
+          <li>پاک کردن پیام‌های دارای رسانه یا لینک</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🌊</div>
+        <div class="g-title"><strong>Anti Flood</strong><small>ضد پیام پشت‌سرهم</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>از ارسال پیام‌های پشت‌سرهم و اسپم جلوگیری می‌کنه.</p>
+        <ul>
+          <li>محدود کردن تعداد پیام در بازه زمانی</li>
+          <li>میوت یا حذف خودکار کاربر متخلف</li>
+          <li>قابل تنظیم توسط ادمین</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🔇</div>
+        <div class="g-title"><strong>میوت و لاگ</strong><small>مدیریت سکوت و رویدادها</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>میوت کردن اعضا و ثبت تمام رویدادهای مهم گروه.</p>
+        <ul>
+          <li>میوت موقت یا دائمی با دلیل</li>
+          <li>لاگ بن، آنبن، میوت، هشدار و تغییرات ادمین</li>
+          <li>ارسال لاگ به کانال یا گروه جداگانه</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">⚠️</div>
+        <div class="g-title"><strong>Warn / Mute</strong><small>هشدار خودکار</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>سیستم هشدار پلکانی که بعد از چند هشدار منجر به میوت یا بن می‌شه.</p>
+        <ul>
+          <li>ثبت هشدار برای رفتار نامناسب</li>
+          <li>تنظیم تعداد هشدار قبل از مجازات</li>
+          <li>حذف هشدار توسط ادمین</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🚫</div>
+        <div class="g-title"><strong>Auto Ban</strong><small>بن خودکار</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>بن کردن خودکار کاربران بر اساس قوانین تعریف‌شده.</p>
+        <ul>
+          <li>بن بعد از تعداد مشخص هشدار</li>
+          <li>بن کاربران جدید در صورت ارسال لینک</li>
+          <li>لیست سیاه سراسری برای کاربران مشکل‌ساز</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🤖</div>
+        <div class="g-title"><strong>هوش مصنوعی</strong><small>پاسخ هوشمند در گروه</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>ربات با هوش مصنوعی به سؤالات اعضا جواب می‌ده.</p>
+        <ul>
+          <li>پاسخ به سؤالات عمومی و تخصصی</li>
+          <li>قابلیت فعال/غیرفعال کردن توسط ادمین</li>
+          <li>پشتیبانی از زبان فارسی</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">🎮</div>
+        <div class="g-title"><strong>گیم گروهی</strong><small>بازی داخل گروه</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>بازی‌های تعاملی برای سرگرمی اعضای گروه.</p>
+        <ul>
+          <li>بازی‌های ساده متنی و امتیازی</li>
+          <li>جدول امتیازات اعضا</li>
+          <li>قابلیت شروع توسط ادمین یا اعضا</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-item">
+      <div class="guide-head">
+        <div class="g-icon">💎</div>
+        <div class="g-title"><strong>پلن‌ها و فعال‌سازی</strong><small>خرید و راه‌اندازی</small></div>
+        <div class="g-arrow">▼</div>
+      </div>
+      <div class="guide-body">
+        <p>نحوه خرید پلن و فعال‌سازی ربات.</p>
+        <ul>
+          <li>۷ روزه ۲۰ هزار • ۱۵ روزه ۴۵ هزار • یک‌ماهه ۷۵ هزار</li>
+          <li>سه‌ماهه ۱۵۰ هزار • دائمی ۲۹۹ هزار تومان</li>
+          <li>از بخش قیمت به سبد اضافه کن و به <code>@WRATH_HaMi</code> پیام بده</li>
+          <li>یا از صفحه فعال‌سازی شماره سروش‌پلاس رو وارد کن</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="ai" class="page">
+  <div class="page-title">
+    <div class="ti">🧠</div>
+    <h2>دستیار WRATH</h2>
+    <p>سؤالت رو بپرس — جواب کامل می‌ده</p>
+  </div>
+  <div class="ai-shell">
+    <div class="ai-head">
+      <div class="ai-avatar">🤖</div>
+      <div>
+        <strong>WRATH Assistant</strong>
+        <small>آفلاین • آماده پاسخ</small>
+      </div>
+    </div>
+    <div id="aiMessages" class="ai-messages">
+      <div class="ai-msg">
+        <div class="msg-av">🤖</div>
+        <div><p>سلام 👋 من دستیار WRATH هستم.<br>می‌تونی درباره <b>سخنگو</b>، فعال‌سازی، قیمت، پشتیبانی یا هر قابلیت ربات بپرسی.</p></div>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <button data-q="سخنگو چیه">🗣 سخنگو چیه؟</button>
+      <button data-q="سخنگو فعال">🔊 فعال‌سازی سخنگو</button>
+      <button data-q="سخنگو خاموش">🔇 خاموش کردن سخنگو</button>
+      <button data-q="ربات کار نمیکنه">❓ ربات کار نمیکنه</button>
+      <button data-q="چطور فعال کنم">🤖 چطور فعال کنم</button>
+      <button data-q="قیمت ها">💎 قیمت‌ها</button>
+      <button data-q="پشتیبانی">📩 پشتیبانی</button>
+      <button data-q="پرو">👑 قابلیت PRO</button>
+    </div>
+    <div class="ai-input">
+      <input id="aiInput" type="text" placeholder="سؤال خودت رو بنویس...">
+      <button id="aiSend">ارسال</button>
+    </div>
+  </div>
+</section>
+
+<section id="activation" class="page">
+  <div class="page-title">
+    <div class="ti">🤖</div>
+    <h2>فعال‌سازی</h2>
+    <p>شماره سروش‌پلاس رو وارد کن</p>
+  </div>
+  <div class="act-card">
+    <div class="act-icon">⚡</div>
+    <h3>آماده فعال‌سازی</h3>
+    <p>فعلاً فقط شماره دریافت می‌شه؛ اتصال واقعی در نسخه بعد.</p>
+    <label class="phone-label">شماره سروش‌پلاس</label>
+    <div class="phone-box">
+      <span>+98</span>
+      <input id="phoneInput" inputmode="numeric" maxlength="10" placeholder="9121234567">
+    </div>
+    <button class="act-btn" id="actBtn">ادامه فعال‌سازی ←</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-page="home"><span>🏠</span><small>خانه</small></button>
+  <button class="nav-item" data-page="pricing"><span>💎</span><small>قیمت</small></button>
+  <button class="nav-item" data-page="entertainment"><span>🎮</span><small>سرگرمی</small></button>
+  <button class="nav-item" data-page="guide"><span>📖</span><small>راهنما</small></button>
+  <button class="nav-item" data-page="ai"><span>🧠</span><small>هوش</small></button>
+  <button class="nav-item" data-page="pro"><span>👑</span><small>پرو</small></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+  var cart=[], toastT;
+
+  function showPage(id){
+    var pages=document.querySelectorAll('.page');
+    for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+    var p=document.getElementById(id);
+    if(p) p.classList.add('active');
+    var navs=document.querySelectorAll('.nav-item');
+    for(var j=0;j<navs.length;j++){
+      navs[j].classList.toggle('active', navs[j].getAttribute('data-page')===id);
+    }
+    window.scrollTo(0,0);
+  }
+
+  function toast(t){
+    var el=document.getElementById('toast');
+    el.textContent=t; el.classList.add('show');
+    clearTimeout(toastT); toastT=setTimeout(function(){el.classList.remove('show');},2500);
+  }
+
+  function toggleCart(){
+    document.getElementById('cartPanel').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('show');
+  }
+
+  function renderCart(){
+    var box=document.getElementById('cartItems');
+    document.getElementById('cartCount').textContent=cart.length;
+    var sum=0;
+    for(var i=0;i<cart.length;i++) sum+=Number(String(cart[i].price).replace(/,/g,''));
+    document.getElementById('cartTotal').textContent=sum.toLocaleString('en-US')+' تومان';
+    if(!cart.length){
+      box.innerHTML='<div class="empty-cart">هنوز پلنی انتخاب نکردی 😎<br><small style="color:var(--muted);font-size:9px">از بخش قیمت اضافه کن</small></div>';
+      return;
+    }
+    var h='';
+    for(var i=0;i<cart.length;i++){
+      h+='<div class="cart-item"><div><strong>'+cart[i].name+'</strong><small>'+cart[i].price+' تومان</small></div><button data-rm="'+i+'">✕</button></div>';
+    }
+    box.innerHTML=h;
+  }
+
+  document.getElementById('bottomNav').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-page]');
+    if(btn){ e.preventDefault(); showPage(btn.getAttribute('data-page')); }
+  });
+
+  document.querySelector('.main').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-page]');
+    if(btn){ e.preventDefault(); showPage(btn.getAttribute('data-page')); }
+    var buy=e.target.closest('[data-plan]');
+    if(buy){
+      var name=buy.getAttribute('data-plan'), price=buy.getAttribute('data-price');
+      for(var i=0;i<cart.length;i++) if(cart[i].name===name){toast('قبلاً اضافه شده');toggleCart();return;}
+      cart.push({name:name,price:price}); renderCart(); toggleCart(); toast('✅ '+name+' اضافه شد');
+    }
+  });
+
+  document.getElementById('cartBtn').addEventListener('click',toggleCart);
+  document.getElementById('cartClose').addEventListener('click',toggleCart);
+  document.getElementById('cartOverlay').addEventListener('click',toggleCart);
+  document.getElementById('clearCart').addEventListener('click',function(){cart=[];renderCart();toast('سبد خالی شد');});
+  document.getElementById('copySupport').addEventListener('click',function(){
+    try{navigator.clipboard.writeText('@WRATH_HaMi');toast('📋 @WRATH_HaMi کپی شد');}
+    catch(e){toast('@WRATH_HaMi');}
+  });
+  document.getElementById('cartItems').addEventListener('click',function(e){
+    var b=e.target.closest('[data-rm]');
+    if(b){cart.splice(Number(b.getAttribute('data-rm')),1);renderCart();toast('حذف شد');}
+  });
+
+  // Guide accordion
+  document.getElementById('guideList').addEventListener('click',function(e){
+    var head=e.target.closest('.guide-head');
+    if(!head) return;
+    var item=head.parentElement;
+    var wasOpen=item.classList.contains('open');
+    var all=document.querySelectorAll('.guide-item');
+    for(var i=0;i<all.length;i++) all[i].classList.remove('open');
+    if(!wasOpen) item.classList.add('open');
+  });
+
+  // AI
+  var rules=[
+    {
+      k:['سخنگو چیه','سخنگو چیست','سخنگو یعنی','سخنگو چی','سخنگو'],
+      a:'🗣 <b>سخنگو</b> یکی از قابلیت‌های WRATHBOT هست که پیام‌های متنی رو به صدا تبدیل می‌کنه و داخل گروه پخش می‌کنه.\n\nبا این قابلیت می‌تونی متن رو بنویسی و ربات اون رو با صدای طبیعی بخونه.\n\nبرای فعال یا خاموش کردنش از دکمه‌های زیر یا سؤال مستقیم استفاده کن.'
+    },
+    {
+      k:['سخنگو فعال','فعال سخنگو','روشن سخنگو','سخنگو روشن','فعال کردن سخنگو','چطور سخنگو فعال','فعالسازی سخنگو'],
+      a:'🔊 <b>فعال‌سازی سخنگو:</b>\n\n۱. ربات باید ادمین گروه باشه.\n۲. در گروه دستور زیر رو بفرست:\n\n<code>/sokhango on</code>\n\nیا\n\n<code>سخنگو روشن</code>\n\nبعد از این، هر پیامی که با دستور مخصوص بفرستی، ربات اون رو با صدا می‌خونه.\n\nاگر کار نکرد، مطمئن شو ربات دسترسی ارسال ویس داره و دوباره امتحان کن.'
+    },
+    {
+      k:['سخنگو خاموش','خاموش سخنگو','خاموش کردن سخنگو','سخنگو خاموش','غیرفعال سخنگو','خاموشی سخنگو'],
+      a:'🔇 <b>خاموش کردن سخنگو:</b>\n\nدر گروه این دستور رو بفرست:\n\n<code>/sokhango off</code>\n\nیا\n\n<code>سخنگو خاموش</code>\n\nبعد از این دستور، قابلیت خواندن متن غیرفعال می‌شه تا دوباره روشنش کنی.'
+    },
+    {
+      k:['کار نمیکنه','کار نمی','ربات کار'],
+      a:'اگر ربات جواب نمی‌ده این‌ها رو چک کن:\n\n• ربات رو از گروه خارج نکرده باشی\n• ربات هنوز ادمین باشه\n• اتصال اینترنت و سروش‌پلاس درست باشه\n• پلن فعالت تموم نشده باشه\n\nاگر همه چیز درست بود به <b>@WRATH_HaMi</b> پیام بده.'
+    },
+    {
+      k:['فعال','چطور فعال','فعالسازی','فعال کنم'],
+      a:'برای فعال‌سازی:\n\n۱. از صفحه «فعال‌سازی» شماره سروش‌پلاس خودت رو وارد کن\n۲. یا مستقیم به <b>@WRATH_HaMi</b> پیام بده و پلن مورد نظرت رو بگو\n\nبعد از پرداخت، ربات برات فعال می‌شه.'
+    },
+    {
+      k:['قیمت','پلن','هزینه'],
+      a:'💎 قیمت پلن‌ها:\n\n• ۷ روزه → ۲۰٬۰۰۰ تومان\n• ۱۵ روزه → ۴۵٬۰۰۰ تومان\n• یک ماهه → ۷۵٬۰۰۰ تومان (محبوب)\n• سه ماهه → ۱۵۰٬۰۰۰ تومان\n• دائمی (Lifetime) → ۲۹۹٬۰۰۰ تومان\n\nاز بخش «قیمت» می‌تونی مستقیم به سبد اضافه کنی.'
+    },
+    {
+      k:['پشتیبانی','خرید','تماس','حمایت'],
+      a:'برای خرید، پشتیبانی یا هر سؤال دیگه به این آیدی‌ها پیام بده:\n\n📩 <b>@WRATH_HaMi</b> (سازنده)\n📩 <b>@iShowMohi</b> (پشتیبانی)'
+    },
+    {
+      k:['کانال'],
+      a:'📢 کانال رسمی:\n\nhttps://splus.ir/WRATHBOT\n\nآپدیت‌ها و اخبار جدید اونجا اعلام می‌شه.'
+    },
+    {
+      k:['پرو','pro','قابلیت پرو'],
+      a:'👑 <b>WRATH PRO</b> شامل:\n\nمحافظ ادمین • دادگاه گروهی • قفل شبانه • ضدتبلیغ • تگ ممبر • پاکسازی • Anti Flood • میوت و لاگ • Warn/Mute • Auto Ban • هوش مصنوعی • گیم گروهی\n\nبرای فعال کردن پرو، پلن مناسب رو از بخش قیمت انتخاب کن.'
+    },
+    {
+      k:['سلام','درود','هی','hello'],
+      a:'سلام رفیق 👋🔥\nخوش اومدی به پنل WRATH!\nچی می‌خوای بدونی؟ درباره سخنگو، قیمت، فعال‌سازی یا قابلیت‌های پرو بپرس.'
+    }
+  ];
+
+  function ask(q){
+    var box=document.getElementById('aiMessages');
+    var safeQ=q.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    box.insertAdjacentHTML('beforeend','<div class="ai-msg user"><div class="msg-av">👤</div><div><p>'+safeQ+'</p></div></div>');
+    var ans='درباره <b>سخنگو</b>، قیمت، فعال‌سازی، پشتیبانی یا قابلیت‌های PRO بپرس. اگر سؤال خاصی داری دقیق‌تر بنویس.';
+    var ql=q.toLowerCase().replace(/[\u200c\s]+/g,' ');
+    for(var i=0;i<rules.length;i++){
+      for(var j=0;j<rules[i].k.length;j++){
+        if(ql.indexOf(rules[i].k[j].toLowerCase())!==-1){
+          ans=rules[i].a;
+          break;
+        }
+      }
+      if(ans!=='درباره <b>سخنگو</b>، قیمت، فعال‌سازی، پشتیبانی یا قابلیت‌های PRO بپرس. اگر سؤال خاصی داری دقیق‌تر بنویس.') break;
+    }
+    setTimeout(function(){
+      box.insertAdjacentHTML('beforeend','<div class="ai-msg"><div class="msg-av">🤖</div><div><p>'+ans.replace(/\n/g,'<br>')+'</p></div></div>');
+      box.scrollTop=box.scrollHeight;
+    },220);
+    box.scrollTop=box.scrollHeight;
+  }
+
+  document.querySelector('.faq-grid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-q]');
+    if(b) ask(b.getAttribute('data-q'));
+  });
+  document.getElementById('aiSend').addEventListener('click',function(){
+    var inp=document.getElementById('aiInput');
+    var q=inp.value.trim();
+    if(!q) return;
+    inp.value='';
+    ask(q);
+  });
+  document.getElementById('aiInput').addEventListener('keydown',function(e){
+    if(e.key==='Enter') document.getElementById('aiSend').click();
+  });
+
+  // Activation
+  document.getElementById('phoneInput').addEventListener('input',function(){
+    this.value=this.value.replace(/\D/g,'').slice(0,10);
+  });
+  document.getElementById('actBtn').addEventListener('click',function(){
+    var v=document.getElementById('phoneInput').value;
+    if(v.length!==10||v[0]!=='9'){toast('📱 شماره مثل 9121234567 وارد کن');return;}
+    toast('✅ شماره دریافت شد');
+  });
+
+  // Games
+  var clickCount=0,clickRun=false,clickStart=0,clickTimer;
+  document.getElementById('clickBtn').addEventListener('click',function(){
+    var btn=this;
+    if(!clickRun){
+      clickRun=true;clickCount=0;clickStart=Date.now();
+      document.getElementById('clickScore').textContent='0';
+      btn.textContent='کلیک کن!';
+      clearInterval(clickTimer);
+      clickTimer=setInterval(function(){
+        var left=Math.max(0,10-(Date.now()-clickStart)/1000);
+        document.getElementById('clickTime').textContent=left.toFixed(1);
+        if(left<=0){
+          clearInterval(clickTimer);clickRun=false;
+          btn.textContent='شروع دوباره';
+          toast('🔥 رکورد: '+clickCount);
+        }
+      },50);
+    }else{
+      clickCount++;
+      document.getElementById('clickScore').textContent=clickCount;
+    }
+  });
+
+  var reactReady=false,reactStart=0,reactT;
+  document.getElementById('reactionBtn').addEventListener('click',function(){
+    var box=document.getElementById('reactionBox');
+    reactReady=false; clearTimeout(reactT);
+    box.textContent='صبر کن...';
+    box.style.background='rgba(90,20,20,.6)';
+    reactT=setTimeout(function(){
+      reactReady=true;reactStart=performance.now();
+      box.textContent='⚡ الان کلیک کن!';
+      box.style.background='rgba(20,90,40,.55)';
+    },1000+Math.random()*2500);
+  });
+  document.getElementById('reactionBox').addEventListener('click',function(){
+    var box=this;
+    if(reactReady){
+      var ms=Math.round(performance.now()-reactStart);
+      reactReady=false;
+      box.textContent=ms+' ms';
+      box.style.background='rgba(30,0,0,.7)';
+      toast('⚡ '+ms+' میلی‌ثانیه');
+    }else if(box.textContent==='صبر کن...'){
+      clearTimeout(reactT);
+      box.textContent='زود زدی 😄';
+      box.style.background='rgba(30,0,0,.7)';
+    }
+  });
+
+  document.getElementById('numberBtn').addEventListener('click',function(){
+    var box=document.getElementById('numberGame');
+    var base=Math.floor(Math.random()*8)+1, odd=base+1, nums=[], i;
+    for(i=0;i<9;i++) nums.push(base);
+    nums[Math.floor(Math.random()*9)]=odd;
+    box.innerHTML='';
+    nums.forEach(function(n){
+      var b=document.createElement('button');
+      b.textContent=n;
+      b.addEventListener('click',function(){toast(n===odd?'🎯 درست!':'دوباره');});
+      box.appendChild(b);
+    });
+  });
+
+  document.getElementById('luckBtn').addEventListener('click',function(){
+    var n=Math.floor(Math.random()*100)+1;
+    document.getElementById('luckResult').textContent=n;
+    toast(n>=80?'👑 خوش‌شانس!':n>=50?'🔥 بد نیست':'😂 دوباره');
+  });
+
+})();
+</script>
+</body>
+</html>
